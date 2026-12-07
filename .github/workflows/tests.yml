@@ -60,4 +60,4 @@ jobs:
           python -c "from app.database import create_tables; create_tables()"
 
       - name: Run tests
-        run: pytest -v
+        run: python -m pytest -v
