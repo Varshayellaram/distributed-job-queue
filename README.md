@@ -171,3 +171,29 @@ pytest -v
 - Task handlers should be designed to be idempotent to reduce the impact of duplicate execution. Application-level idempotency is not yet implemented.
 - The current test suite uses external PostgreSQL and Redis services rather than isolated test containers or an in-memory test database.
 
+## Benchmark Results
+
+A small local benchmark was conducted to compare job-processing throughput with one worker and two concurrent workers.
+
+### Test configuration
+- Task type: `SEND_EMAIL` (simulated; no actual emails sent)
+- Number of jobs per run: 10
+- Simulated task execution time: 3 seconds per job
+- Infrastructure: Docker Compose
+- Backend: FastAPI, PostgreSQL, Redis
+- Measurement: End-to-end time from job submission until all submitted jobs reached `COMPLETED`
+
+### Results
+
+| Configuration | Jobs Completed | Elapsed Time | Throughput |
+|---|---:|---:|---:|
+| 1 worker | 10/10 | 32.88 s | 0.30 jobs/sec |
+| 2 workers | 10/10 | 19.26 s | 0.52 jobs/sec |
+
+Adding a second worker improved measured throughput by approximately **70.7%** and reduced elapsed time by approximately **41.4%**.
+
+### Notes
+- Results are from a small local benchmark and are not production performance guarantees.
+- Measurements include API submission and status polling overhead, in addition to task execution.
+- The task handler simulates email processing using a fixed delay; it does not send real emails.
+- Results may vary with machine resources and system load.
