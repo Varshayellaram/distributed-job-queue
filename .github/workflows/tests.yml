@@ -40,6 +40,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://postgres:test_password@localhost:5432/job_queue
       REDIS_HOST: localhost
       REDIS_PORT: 6379
+      PYTHONPATH: ${{ github.workspace }}
 
     steps:
       - name: Checkout repository
